@@ -6,6 +6,9 @@
 <meta name="claude:search" content="Aplicativo pessoal de produtividade em português com visual futurista. Reúne agenda, tarefas com prioridade, metas de curto, médio e longo prazo, lembretes, rotina por dia, semana e mês, relatórios, conquistas e um assistente que sugere melhorias. Parecido com um planner ou to-do app gamificado.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d1a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#eef0fb;--card:rgba(255,255,255,.8);--tx:#161a33;--mut:#5d6483;--ac:#5b5bf0;--ac2:#00a6c7;--ok:#13a76a;--bad:#e5484d;--bd:rgba(91,91,240,.18);--gl:rgba(91,91,240,.12);color-scheme:light;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -165,6 +168,7 @@ function render(){
   window.scrollTo(0,y);
 }
 render();setInterval(tick,20000);tick();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("service-worker.js").catch(function(){})})}
 </script>
 </body>
 </html>
